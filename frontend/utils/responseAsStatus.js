@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -11,30 +11,30 @@ export const userStatusAsResponse = (status) => {
   if (status === 'register') {
     return {
       color: '#108ee9',
-      level: 'REGISTER'
+      level: 'REGISTER',
     };
   }
   if (status === 'login') {
     return {
       color: '#87d068',
-      level: 'LOGIN'
+      level: 'LOGIN',
     };
   }
   if (status === 'logout') {
     return {
       color: '#2db7f5',
-      level: 'LOGOUT'
+      level: 'LOGOUT',
     };
   }
   if (status === 'blocked') {
     return {
       color: '#f55000',
-      level: 'BLOCKED'
+      level: 'BLOCKED',
     };
   }
   return {
     color: 'default',
-    level: 'UNKNOWN'
+    level: 'UNKNOWN',
   };
 };
 
@@ -42,41 +42,41 @@ export const bookingStatusAsResponse = (status) => {
   if (status === 'pending') {
     return {
       color: 'blue',
-      level: 'PENDING'
+      level: 'PENDING',
     };
   }
   if (status === 'cancel') {
     return {
       color: 'volcano',
-      level: 'CANCEL'
+      level: 'CANCEL',
     };
   }
   if (status === 'approved') {
     return {
       color: 'lime',
-      level: 'APPROVED'
+      level: 'APPROVED',
     };
   }
   if (status === 'rejected') {
     return {
       color: 'red',
-      level: 'REJECTED'
+      level: 'REJECTED',
     };
   }
   if (status === 'in-reviews') {
     return {
       color: 'purple',
-      level: 'IN REVIEWS'
+      level: 'IN REVIEWS',
     };
   }
   if (status === 'completed') {
     return {
       color: 'green',
-      level: 'COMPLETED'
+      level: 'COMPLETED',
     };
   }
   return {
     color: 'default',
-    level: 'UNKNOWN'
+    level: 'UNKNOWN',
   };
 };

@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -44,46 +44,26 @@ function ForgotPassword() {
     <PublicRoute>
       <MainLayout title='Beach Resort ― Forgot Password'>
         <div style={{ width: '400px', height: 'calc(100vh - 205px)', margin: '0 auto' }}>
-          <Form
-            form={form}
-            className='login-form'
-            style={{ paddingTop: '200px' }}
-            initialValues={{ remember: true }}
-            name='beach-resort-forgot-password-form'
-            onFinish={onFinish}
-          >
+          <Form form={form} className='login-form' style={{ paddingTop: '200px' }} initialValues={{ remember: true }} name='beach-resort-forgot-password-form' onFinish={onFinish}>
             <Form.Item
               name='email'
-              rules={[{
-                required: true,
-                message: 'Please input your Email!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Email!',
+                },
+              ]}
             >
-              <Input
-                prefix={<MailOutlined className='site-form-item-icon' />}
-                placeholder='Email'
-                size='large'
-              />
+              <Input prefix={<MailOutlined className='site-form-item-icon' />} placeholder='Email' size='large' />
             </Form.Item>
 
             <Form.Item>
-              <Button
-                className='login-form-button'
-                htmlType='submit'
-                type='primary'
-                size='large'
-                block
-                loading={loading}
-                disabled={loading}
-              >
+              <Button className='login-form-button' htmlType='submit' type='primary' size='large' block loading={loading} disabled={loading}>
                 Forgot Password
               </Button>
             </Form.Item>
 
-            <Link
-              className='btn-login-registration'
-              href='/auth/login'
-            >
+            <Link className='btn-login-registration' href='/auth/login'>
               Or Login Here!
             </Link>
           </Form>

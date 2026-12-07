@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -49,7 +49,9 @@ exports.bookingDatesBeforeCurrentDate = (dateArray) => {
   const currentDate = new Date();
 
   // Check if any date is in the past
-  const isAnyDateInPast = dateArray.some((dateString) => new Date(dateString) < currentDate);
+  const isAnyDateInPast = dateArray.some(
+    (dateString) => new Date(dateString) < currentDate,
+  );
 
   // Convert dates to Date objects and find the earliest and latest dates
   const dateObjects = dateArray.map((dateString) => new Date(dateString));
@@ -67,6 +69,6 @@ exports.bookingDatesBeforeCurrentDate = (dateArray) => {
     earliestDate,
     latestDate,
     isEarliestDateOverCurrentDate,
-    isLatestDateOverCurrentDate
+    isLatestDateOverCurrentDate,
   };
 };

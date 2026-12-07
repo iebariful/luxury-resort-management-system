@@ -1,18 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import {
-  EnvironmentOutlined, PhoneOutlined, UserOutlined
-} from '@ant-design/icons';
-import {
-  Button, DatePicker, Form, Input, Modal, Result, Select
-} from 'antd';
+import { EnvironmentOutlined, PhoneOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Form, Input, Modal, Result, Select } from 'antd';
 import dayjs from 'dayjs';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -39,7 +35,7 @@ function ProfileEditModal({ editProfileModal, setEditProfileModal }) {
         phone: fetchResponse?.data?.phone || undefined,
         gender: fetchResponse?.data?.gender || undefined,
         dob: dayjs(fetchResponse?.data?.dob) || undefined,
-        address: fetchResponse?.data?.address || undefined
+        address: fetchResponse?.data?.address || undefined,
       });
     }
   }, [fetchResponse, form]);
@@ -74,76 +70,55 @@ function ProfileEditModal({ editProfileModal, setEditProfileModal }) {
   };
 
   return (
-    <Modal
-      title='Edit Profile Information'
-      open={editProfileModal}
-      onOk={() => setEditProfileModal(false)}
-      onCancel={() => setEditProfileModal(false)}
-      footer={[]}
-      width={800}
-    >
-      {fetchLoading ? (<Loading />) : fetchError ? (
-        <Result
-          title='Failed to fetch'
-          subTitle={fetchError}
-          status='error'
-        />
+    <Modal title='Edit Profile Information' open={editProfileModal} onOk={() => setEditProfileModal(false)} onCancel={() => setEditProfileModal(false)} footer={[]} width={800}>
+      {fetchLoading ? (
+        <Loading />
+      ) : fetchError ? (
+        <Result title='Failed to fetch' subTitle={fetchError} status='error' />
       ) : (
-        <Form
-          form={form}
-          className='login-form'
-          name='create-new-user'
-          onFinish={onFinish}
-          layout='vertical'
-        >
+        <Form form={form} className='login-form' name='create-new-user' onFinish={onFinish} layout='vertical'>
           <Form.Item
             label='Full Name'
             name='fullName'
-            rules={[{
-              required: true,
-              message: 'Please input your Full Name!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Full Name!',
+              },
+            ]}
           >
-            <Input
-              prefix={<UserOutlined className='site-form-item-icon' />}
-              placeholder='Full Name'
-              size='large'
-              type='text'
-              allowClear
-            />
+            <Input prefix={<UserOutlined className='site-form-item-icon' />} placeholder='Full Name' size='large' type='text' allowClear />
           </Form.Item>
 
           <Form.Item
             label='Phone'
             name='phone'
-            rules={[{
-              required: true,
-              message: 'Please input your Phone!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Phone!',
+              },
+            ]}
           >
-            <Input
-              prefix={<PhoneOutlined className='site-form-item-icon' />}
-              placeholder='Phone'
-              size='large'
-              type='text'
-              allowClear
-            />
+            <Input prefix={<PhoneOutlined className='site-form-item-icon' />} placeholder='Phone' size='large' type='text' allowClear />
           </Form.Item>
 
           <Form.Item
             label='Gender'
             name='gender'
-            rules={[{
-              required: true,
-              message: 'Please input your Gender!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Gender!',
+              },
+            ]}
           >
             <Select
               placeholder='-- select user gender --'
               optionFilterProp='children'
               options={[
                 { value: 'male', label: 'Male' },
-                { value: 'female', label: 'Female' }
+                { value: 'female', label: 'Female' },
               ]}
               size='large'
               allowClear
@@ -154,47 +129,32 @@ function ProfileEditModal({ editProfileModal, setEditProfileModal }) {
             className='w-full md:w-1/2'
             label='Date Of Birth'
             name='dob'
-            rules={[{
-              required: true,
-              message: 'Please input your Date Of Birth!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Date Of Birth!',
+              },
+            ]}
           >
-            <DatePicker
-              style={{ width: '100%' }}
-              placeholder='Pick your Date Of Birth'
-              format='YYYY-MM-DD'
-              size='large'
-              allowClear
-            />
+            <DatePicker style={{ width: '100%' }} placeholder='Pick your Date Of Birth' format='YYYY-MM-DD' size='large' allowClear />
           </Form.Item>
 
           <Form.Item
             className='w-full'
             label='Address'
             name='address'
-            rules={[{
-              required: true,
-              message: 'Please input your Address!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Address!',
+              },
+            ]}
           >
-            <Input
-              prefix={<EnvironmentOutlined className='site-form-item-icon' />}
-              placeholder='Address'
-              size='large'
-              type='text'
-              allowClear
-            />
+            <Input prefix={<EnvironmentOutlined className='site-form-item-icon' />} placeholder='Address' size='large' type='text' allowClear />
           </Form.Item>
 
           <Form.Item>
-            <Button
-              className='login-form-button mt-4'
-              htmlType='submit'
-              type='primary'
-              size='large'
-              loading={loading}
-              disabled={loading}
-            >
+            <Button className='login-form-button mt-4' htmlType='submit' type='primary' size='large' loading={loading} disabled={loading}>
               Update Info
             </Button>
           </Form.Item>

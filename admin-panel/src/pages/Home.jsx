@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -18,23 +18,15 @@ function Home() {
   return (
     <div className='h-screen flex flex-col items-center justify-center'>
       <Result
-        title={(
-          <h2 className='text-lg font-text-font font-medium md:text-3xl'>
-            Welcome to Beach Resort Admin Panel!
-          </h2>
-        )}
+        title={<h2 className='text-lg font-text-font font-medium md:text-3xl'>Welcome to Beach Resort Admin Panel!</h2>}
         icon={<SmileOutlined />}
-        extra={(
+        extra={
           <Link to='/main/dashboard'>
-            <Button
-              type='primary'
-              shape='round'
-              size='large'
-            >
+            <Button type='primary' shape='round' size='large'>
               Go to Dashboard
             </Button>
           </Link>
-        )}
+        }
       />
     </div>
   );

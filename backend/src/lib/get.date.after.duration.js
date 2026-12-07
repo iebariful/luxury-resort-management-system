@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -17,16 +17,16 @@ const getDateAfterDuration = (duration) => {
   let multiplier;
 
   switch (unit) {
-    case 'd':
+    case "d":
       multiplier = 24 * 60 * 60 * 1000; // 1 day in milliseconds
       break;
-    case 'h':
+    case "h":
       multiplier = 60 * 60 * 1000; // 1 hour in milliseconds
       break;
-    case 'm':
+    case "m":
       multiplier = 60 * 1000; // 1 minute in milliseconds
       break;
-    case 's':
+    case "s":
       multiplier = 1000; // 1 second in milliseconds
       break;
     default:

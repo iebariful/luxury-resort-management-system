@@ -1,15 +1,13 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import {
-  Button, Form, Input, Modal, Rate
-} from 'antd';
+import { Button, Form, Input, Modal, Rate } from 'antd';
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import ApiService from '../../utils/apiService';
@@ -43,33 +41,17 @@ function ReviewAddModal({ addReviewModal, setAddReviewModal, setFetchAgain }) {
   };
 
   return (
-    <Modal
-      title='To Placed Review Your Room Booking Order:'
-      open={addReviewModal.open}
-      onOk={() => setAddReviewModal(
-        (prevState) => ({ ...prevState, open: false, bookingId: null })
-      )}
-      onCancel={() => setAddReviewModal(
-        (prevState) => ({ ...prevState, open: false, bookingId: null })
-      )}
-      closable={false}
-      centered
-      footer={[]}
-    >
-      <Form
-        form={form}
-        className='login-form'
-        name='create-new-user'
-        onFinish={onFinish}
-        layout='vertical'
-      >
+    <Modal title='To Placed Review Your Room Booking Order:' open={addReviewModal.open} onOk={() => setAddReviewModal((prevState) => ({ ...prevState, open: false, bookingId: null }))} onCancel={() => setAddReviewModal((prevState) => ({ ...prevState, open: false, bookingId: null }))} closable={false} centered footer={[]}>
+      <Form form={form} className='login-form' name='create-new-user' onFinish={onFinish} layout='vertical'>
         <Form.Item
           label='Rating'
           name='rating'
-          rules={[{
-            required: true,
-            message: 'Please input your Rating!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Rating!',
+            },
+          ]}
         >
           <Rate count={5} />
         </Form.Item>
@@ -77,41 +59,22 @@ function ReviewAddModal({ addReviewModal, setAddReviewModal, setFetchAgain }) {
         <Form.Item
           label='Message'
           name='message'
-          rules={[{
-            required: true,
-            message: 'Please input your Message!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Message!',
+            },
+          ]}
         >
-          <TextArea
-            style={{ height: 100, resize: 'none' }}
-            placeholder='Type here your message'
-            maxLength={100}
-            showCount
-          />
+          <TextArea style={{ height: 100, resize: 'none' }} placeholder='Type here your message' maxLength={100} showCount />
         </Form.Item>
 
         <Form.Item style={{ paddingTop: '10px' }}>
-          <Button
-            className='login-form-button'
-            htmlType='submit'
-            type='primary'
-            size='large'
-            loading={loading}
-            disabled={loading}
-          >
+          <Button className='login-form-button' htmlType='submit' type='primary' size='large' loading={loading} disabled={loading}>
             Submit Review
           </Button>
 
-          <Button
-            className='login-form-button'
-            style={{ marginLeft: '10px' }}
-            type='default'
-            size='large'
-            danger
-            onClick={() => setAddReviewModal(
-              (prevState) => ({ ...prevState, open: false, bookingId: null })
-            )}
-          >
+          <Button className='login-form-button' style={{ marginLeft: '10px' }} type='default' size='large' danger onClick={() => setAddReviewModal((prevState) => ({ ...prevState, open: false, bookingId: null }))}>
             Closed
           </Button>
         </Form.Item>
@@ -121,11 +84,11 @@ function ReviewAddModal({ addReviewModal, setAddReviewModal, setFetchAgain }) {
 }
 
 ReviewAddModal.defaultProps = {
-  addReviewModal: { open: false, bookingId: null }
+  addReviewModal: { open: false, bookingId: null },
 };
 
 ReviewAddModal.propTypes = {
-  addReviewModal: PropTypes.object
+  addReviewModal: PropTypes.object,
 };
 
 export default ReviewAddModal;

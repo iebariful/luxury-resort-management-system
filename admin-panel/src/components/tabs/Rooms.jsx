@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -23,8 +23,8 @@ function Rooms() {
       {
         key: newActiveKey,
         label: 'Room Details',
-        children: <RoomDetails id={id} />
-      }
+        children: <RoomDetails id={id} />,
+      },
     ]);
     setActiveKey(newActiveKey);
   };
@@ -37,8 +37,8 @@ function Rooms() {
       {
         key: newActiveKey,
         label: 'Create Room',
-        children: <CreateRoom />
-      }
+        children: <CreateRoom />,
+      },
     ]);
     setActiveKey(newActiveKey);
   };
@@ -48,7 +48,7 @@ function Rooms() {
     key: String(index + 1),
     label: 'Rooms List',
     children: <RoomsList add={add} />,
-    closable: false
+    closable: false,
   }));
 
   const [activeKey, setActiveKey] = useState(defaultPanes[0].key);
@@ -78,17 +78,11 @@ function Rooms() {
   return (
     <Tabs
       onChange={(key) => setActiveKey(key)}
-      tabBarExtraContent={(
-        <Button
-          className='inline-flex items-center'
-          icon={<AppstoreAddOutlined />}
-          onClick={add2}
-          type='primary'
-          size='large'
-        >
+      tabBarExtraContent={
+        <Button className='inline-flex items-center' icon={<AppstoreAddOutlined />} onClick={add2} type='primary' size='large'>
           Create Room
         </Button>
-      )}
+      }
       activeKey={activeKey}
       type='editable-card'
       onEdit={onEdit}

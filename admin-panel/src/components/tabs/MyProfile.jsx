@@ -1,16 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
 import { EditOutlined } from '@ant-design/icons';
-import {
-  Button, Descriptions, Image, Result, Skeleton, Tag, Tooltip, Upload
-} from 'antd';
+import { Button, Descriptions, Image, Result, Skeleton, Tag, Tooltip, Upload } from 'antd';
 import ImgCrop from 'antd-img-crop';
 import React, { useState } from 'react';
 import useFetchData from '../../hooks/useFetchData';
@@ -47,93 +45,60 @@ function MyProfile() {
       } else {
         notificationWithIcon('error', 'ERROR', info?.file?.response?.result?.error || 'Sorry! Something went wrong. App server error');
       }
-    }
+    },
   };
 
   return (
     <>
       <Skeleton loading={loading} paragraph={{ rows: 10 }} active avatar>
         {error ? (
-          <Result
-            title='Failed to fetch'
-            subTitle={error}
-            status='error'
-          />
+          <Result title='Failed to fetch' subTitle={error} status='error' />
         ) : (
           <Descriptions
             title='My Information'
             bordered
-            extra={(
-              <Button
-                onClick={() => setEditProfileModal(true)}
-                shape='default'
-                type='primary'
-                size='middle'
-              >
+            extra={
+              <Button onClick={() => setEditProfileModal(true)} shape='default' type='primary' size='middle'>
                 Edit Profile
               </Button>
-            )}
+            }
           >
             <Descriptions.Item label='Avatar' span={3}>
-              {response?.data?.avatar ? (
-                <Image
-                  className='!w-[100px] !h-[100px]'
-                  src={response?.data?.avatar}
-                  crossOrigin='anonymous'
-                  alt='user-image'
-                />
-              ) : 'N/A'}
+              {response?.data?.avatar ? <Image className='!w-[100px] !h-[100px]' src={response?.data?.avatar} crossOrigin='anonymous' alt='user-image' /> : 'N/A'}
 
               {/* user avatar change */}
               <div className='absolute ml-24 -mt-[8.5rem]'>
                 <ImgCrop grid rotate>
                   <Upload {...props}>
                     <Tooltip title='Click to change Avatar'>
-                      <Button
-                        icon={<EditOutlined className='pb-14' />}
-                        type='default'
-                        shape='circle'
-                      />
+                      <Button icon={<EditOutlined className='pb-14' />} type='default' shape='circle' />
                     </Tooltip>
                   </Upload>
                 </ImgCrop>
               </div>
             </Descriptions.Item>
 
-            <Descriptions.Item label='Full Name'>
-              {response?.data?.fullName}
-            </Descriptions.Item>
+            <Descriptions.Item label='Full Name'>{response?.data?.fullName}</Descriptions.Item>
             <Descriptions.Item label='User Name' span={2}>
               {response?.data?.userName}
             </Descriptions.Item>
-            <Descriptions.Item label='Email'>
-              {response?.data?.email}
-            </Descriptions.Item>
+            <Descriptions.Item label='Email'>{response?.data?.email}</Descriptions.Item>
             <Descriptions.Item label='Phone' span={2}>
               {response?.data?.phone}
             </Descriptions.Item>
 
             <Descriptions.Item label='Role'>
-              <Tag
-                className='w-[60px] text-center uppercase'
-                color={response?.data?.role === 'admin' ? 'magenta' : 'purple'}
-              >
+              <Tag className='w-[60px] text-center uppercase' color={response?.data?.role === 'admin' ? 'magenta' : 'purple'}>
                 {response?.data?.role}
               </Tag>
             </Descriptions.Item>
             <Descriptions.Item label='Status' span={2}>
-              <Tag
-                className='w-[70px] text-center uppercase'
-                color={userStatusAsResponse(response?.data?.status).color}
-              >
+              <Tag className='w-[70px] text-center uppercase' color={userStatusAsResponse(response?.data?.status).color}>
                 {userStatusAsResponse(response?.data?.status).level}
               </Tag>
             </Descriptions.Item>
             <Descriptions.Item label='Verified'>
-              <Tag
-                className='w-[50px] text-center uppercase'
-                color={response?.data?.verified ? 'success' : 'error'}
-              >
+              <Tag className='w-[50px] text-center uppercase' color={response?.data?.verified ? 'success' : 'error'}>
                 {response?.data?.verified ? 'Yes' : 'No'}
               </Tag>
             </Descriptions.Item>
@@ -141,9 +106,7 @@ function MyProfile() {
               {response?.data?.dob?.split('T')[0] || 'N/A'}
             </Descriptions.Item>
 
-            <Descriptions.Item label='User Last Update Date'>
-              {response?.data?.updatedAt?.split('T')[0]}
-            </Descriptions.Item>
+            <Descriptions.Item label='User Last Update Date'>{response?.data?.updatedAt?.split('T')[0]}</Descriptions.Item>
             <Descriptions.Item label='User Registration Date' span={2}>
               {response?.data?.createdAt?.split('T')[0]}
             </Descriptions.Item>
@@ -156,12 +119,7 @@ function MyProfile() {
       </Skeleton>
 
       {/* profile edit modal component */}
-      {editProfileModal && (
-        <ProfileEditModal
-          editProfileModal={editProfileModal}
-          setEditProfileModal={setEditProfileModal}
-        />
-      )}
+      {editProfileModal && <ProfileEditModal editProfileModal={editProfileModal} setEditProfileModal={setEditProfileModal} />}
     </>
   );
 }

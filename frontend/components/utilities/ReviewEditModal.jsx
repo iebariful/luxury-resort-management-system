@@ -1,15 +1,13 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import {
-  Button, Form, Input, Modal, Rate
-} from 'antd';
+import { Button, Form, Input, Modal, Rate } from 'antd';
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import ApiService from '../../utils/apiService';
@@ -32,7 +30,11 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
           form.resetFields();
           setFetchAgain((prevState) => !prevState);
           setReviewEditModal((prevState) => ({
-            ...prevState, open: false, reviewId: null, rating: null, message: null
+            ...prevState,
+            open: false,
+            reviewId: null,
+            rating: null,
+            message: null,
           }));
         } else {
           notificationWithIcon('error', 'ERROR', 'Sorry! Something went wrong. App server error');
@@ -48,12 +50,24 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
     <Modal
       title='Edit Your Placed Review & Rating:'
       open={reviewEditModal.open}
-      onOk={() => setReviewEditModal((prevState) => ({
-        ...prevState, open: false, reviewId: null, rating: null, message: null
-      }))}
-      onCancel={() => setReviewEditModal((prevState) => ({
-        ...prevState, open: false, reviewId: null, rating: null, message: null
-      }))}
+      onOk={() =>
+        setReviewEditModal((prevState) => ({
+          ...prevState,
+          open: false,
+          reviewId: null,
+          rating: null,
+          message: null,
+        }))
+      }
+      onCancel={() =>
+        setReviewEditModal((prevState) => ({
+          ...prevState,
+          open: false,
+          reviewId: null,
+          rating: null,
+          message: null,
+        }))
+      }
       closable={false}
       centered
       footer={[]}
@@ -66,16 +80,18 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
         layout='vertical'
         initialValues={{
           rating: reviewEditModal?.rating || undefined,
-          message: reviewEditModal?.message || undefined
+          message: reviewEditModal?.message || undefined,
         }}
       >
         <Form.Item
           label='Rating'
           name='rating'
-          rules={[{
-            required: true,
-            message: 'Please input your Rating!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Rating!',
+            },
+          ]}
         >
           <Rate count={5} />
         </Form.Item>
@@ -83,28 +99,18 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
         <Form.Item
           label='Message'
           name='message'
-          rules={[{
-            required: true,
-            message: 'Please input your Message!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Message!',
+            },
+          ]}
         >
-          <TextArea
-            style={{ height: 100, resize: 'none' }}
-            placeholder='Type here your message'
-            maxLength={100}
-            showCount
-          />
+          <TextArea style={{ height: 100, resize: 'none' }} placeholder='Type here your message' maxLength={100} showCount />
         </Form.Item>
 
         <Form.Item style={{ paddingTop: '10px' }}>
-          <Button
-            className='login-form-button'
-            htmlType='submit'
-            type='primary'
-            size='large'
-            loading={loading}
-            disabled={loading}
-          >
+          <Button className='login-form-button' htmlType='submit' type='primary' size='large' loading={loading} disabled={loading}>
             Update Reviews
           </Button>
 
@@ -114,9 +120,15 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
             type='default'
             size='large'
             danger
-            onClick={() => setReviewEditModal((prevState) => ({
-              ...prevState, open: false, reviewId: null, rating: null, message: null
-            }))}
+            onClick={() =>
+              setReviewEditModal((prevState) => ({
+                ...prevState,
+                open: false,
+                reviewId: null,
+                rating: null,
+                message: null,
+              }))
+            }
           >
             Closed
           </Button>
@@ -128,12 +140,15 @@ function ReviewEditModal({ reviewEditModal, setReviewEditModal, setFetchAgain })
 
 ReviewEditModal.defaultProps = {
   reviewEditModal: {
-    open: false, reviewId: null, rating: null, message: null
-  }
+    open: false,
+    reviewId: null,
+    rating: null,
+    message: null,
+  },
 };
 
 ReviewEditModal.propTypes = {
-  reviewEditModal: PropTypes.object
+  reviewEditModal: PropTypes.object,
 };
 
 export default ReviewEditModal;

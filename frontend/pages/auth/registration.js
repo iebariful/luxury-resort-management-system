@@ -1,18 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import {
-  LockOutlined, MailOutlined, PhoneOutlined, UserOutlined
-} from '@ant-design/icons';
-import {
-  Button, DatePicker, Form, Input, Select
-} from 'antd';
+import { LockOutlined, MailOutlined, PhoneOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -40,7 +36,7 @@ function Registration() {
       dob: dayjs(values.dob).format('YYYY-MM-DD'),
       gender: values.gender,
       address: values.address,
-      password: values.password
+      password: values.password,
     };
 
     ApiService.post('/api/v1/auth/registration', data)
@@ -64,96 +60,75 @@ function Registration() {
     <PublicRoute>
       <MainLayout title='Beach Resort ― Registration'>
         <div style={{ width: '400px', height: 'calc(100vh - 205px)', margin: '0 auto' }}>
-          <Form
-            form={form}
-            className='login-form'
-            style={{ padding: '20px 0' }}
-            initialValues={{ remember: true }}
-            name='beach-resort-registration-form'
-            onFinish={onFinish}
-          >
+          <Form form={form} className='login-form' style={{ padding: '20px 0' }} initialValues={{ remember: true }} name='beach-resort-registration-form' onFinish={onFinish}>
             <Form.Item
               name='userName'
-              rules={[{
-                required: true,
-                message: 'Please input your User Name!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your User Name!',
+                },
+              ]}
             >
-              <Input
-                prefix={<UserOutlined className='site-form-item-icon' />}
-                placeholder='User Name'
-                size='large'
-                allowClear
-              />
+              <Input prefix={<UserOutlined className='site-form-item-icon' />} placeholder='User Name' size='large' allowClear />
             </Form.Item>
 
             <Form.Item
               name='fullName'
-              rules={[{
-                required: true,
-                message: 'Please input your Full Name!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Full Name!',
+                },
+              ]}
             >
-              <Input
-                prefix={<UserOutlined className='site-form-item-icon' />}
-                placeholder='Full Name'
-                size='large'
-                allowClear
-              />
+              <Input prefix={<UserOutlined className='site-form-item-icon' />} placeholder='Full Name' size='large' allowClear />
             </Form.Item>
 
             <Form.Item
               name='email'
-              rules={[{
-                required: true,
-                message: 'Please input your Email!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Email!',
+                },
+              ]}
             >
-              <Input
-                prefix={<MailOutlined className='site-form-item-icon' />}
-                placeholder='Email'
-                size='large'
-                allowClear
-              />
+              <Input prefix={<MailOutlined className='site-form-item-icon' />} placeholder='Email' size='large' allowClear />
             </Form.Item>
 
             <Form.Item
               name='phone'
-              rules={[{
-                required: true,
-                message: 'Please input your Phone!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Phone!',
+                },
+              ]}
             >
-              <Input
-                prefix={<PhoneOutlined className='site-form-item-icon' />}
-                placeholder='Phone'
-                size='large'
-                allowClear
-                type='tel'
-              />
+              <Input prefix={<PhoneOutlined className='site-form-item-icon' />} placeholder='Phone' size='large' allowClear type='tel' />
             </Form.Item>
 
             <Form.Item
               name='dob'
-              rules={[{
-                required: true,
-                message: 'Please input your Date Of Birth!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Date Of Birth!',
+                },
+              ]}
             >
-              <DatePicker
-                style={{ width: '100%' }}
-                placeholder='Pick your Date Of Birth'
-                size='large'
-                allowClear
-              />
+              <DatePicker style={{ width: '100%' }} placeholder='Pick your Date Of Birth' size='large' allowClear />
             </Form.Item>
 
             <Form.Item
               name='gender'
-              rules={[{
-                required: true,
-                message: 'Please input your Gender!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Gender!',
+                },
+              ]}
             >
               <Select placeholder='-- select your gender --' size='large' allowClear>
                 <Select.Option value='male'>Male</Select.Option>
@@ -163,54 +138,35 @@ function Registration() {
 
             <Form.Item
               name='address'
-              rules={[{
-                required: true,
-                message: 'Please input your Address!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Address!',
+                },
+              ]}
             >
-              <TextArea
-                placeholder='Address'
-                size='large'
-                allowClear
-                rows={2}
-              />
+              <TextArea placeholder='Address' size='large' allowClear rows={2} />
             </Form.Item>
 
             <Form.Item
               name='password'
-              rules={[{
-                required: true,
-                message: 'Please input your Password!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Password!',
+                },
+              ]}
             >
-              <Input.Password
-                prefix={<LockOutlined className='site-form-item-icon' />}
-                placeholder='Password'
-                size='large'
-                allowClear
-                type='tel'
-              />
+              <Input.Password prefix={<LockOutlined className='site-form-item-icon' />} placeholder='Password' size='large' allowClear type='tel' />
             </Form.Item>
 
             <Form.Item>
-              <Button
-                style={{ marginTop: '10px' }}
-                className='login-form-button'
-                htmlType='submit'
-                type='primary'
-                size='large'
-                block
-                loading={loading}
-                disabled={loading}
-              >
+              <Button style={{ marginTop: '10px' }} className='login-form-button' htmlType='submit' type='primary' size='large' block loading={loading} disabled={loading}>
                 Registration
               </Button>
             </Form.Item>
 
-            <Link
-              className='btn-login-registration'
-              href='/auth/login'
-            >
+            <Link className='btn-login-registration' href='/auth/login'>
               Or Login Here!
             </Link>
           </Form>

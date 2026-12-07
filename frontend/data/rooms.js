@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -20,47 +20,40 @@ const data = [
       pets: false,
       breakfast: false,
       featured: false,
-      description: 'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      description:
+        'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '2' },
@@ -76,46 +69,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '3' },
@@ -131,46 +116,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '4' },
@@ -186,46 +163,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-4.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-4.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '5' },
@@ -241,46 +210,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-5.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-5.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '6' },
@@ -296,46 +257,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-6.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-6.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '7' },
@@ -351,46 +304,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-7.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-7.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '8' },
@@ -406,46 +351,38 @@ const data = [
       featured: true,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-8.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-8.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '9' },
@@ -461,46 +398,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-9.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-9.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '10' },
@@ -516,46 +445,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-10.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-10.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '11' },
@@ -571,46 +492,38 @@ const data = [
       featured: false,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-11.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-11.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '12' },
@@ -626,46 +539,38 @@ const data = [
       featured: true,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/room-12.jpeg'
-            }
-          }
+              url: '/images/jpeg/room-12.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
   },
   {
     sys: { id: '13' },
@@ -681,47 +586,39 @@ const data = [
       featured: true,
       description:
         'Street art edison bulb gluten-free, tofu try-hard lumbersexual brooklyn tattooed pickled chambray. Actually humblebrag next level, deep v art party wolf tofu direct trade readymade sustainable hell of banjo. Organic authentic subway tile cliche palo santo, street art XOXO dreamcatcher retro sriracha portland air plant kitsch stumptown. Austin small batch squid gastropub. Pabst pug tumblr gochujang offal retro cloud bread bushwick semiotics before they sold out sartorial literally mlkshk. Vaporware hashtag vice, sartorial before they sold out pok pok health goth trust fund cray.',
-      extras: [
-        'Plush pillows and breathable bed linens',
-        'Soft, oversized bath towels',
-        'Full-sized, pH-balanced toiletries',
-        'Complimentary refreshments',
-        'Adequate safety/security',
-        'Internet',
-        'Comfortable beds'
-      ],
+      extras: ['Plush pillows and breathable bed linens', 'Soft, oversized bath towels', 'Full-sized, pH-balanced toiletries', 'Complimentary refreshments', 'Adequate safety/security', 'Internet', 'Comfortable beds'],
       images: [
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-1.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-1.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-2.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-2.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-3.jpeg'
-            }
-          }
+              url: '/images/jpeg/details-3.jpeg',
+            },
+          },
         },
         {
           fields: {
             file: {
-              url: '/images/jpeg/details-4.jpeg'
-            }
-          }
-        }
-      ]
-    }
-  }
+              url: '/images/jpeg/details-4.jpeg',
+            },
+          },
+        },
+      ],
+    },
+  },
 ];
 
 export default data;

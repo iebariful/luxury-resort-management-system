@@ -1,16 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
 import { ExclamationCircleFilled } from '@ant-design/icons';
-import {
-  Avatar, Button, Empty, Modal, Pagination, Result, Skeleton, Tag
-} from 'antd';
+import { Avatar, Button, Empty, Modal, Pagination, Result, Skeleton, Tag } from 'antd';
 import React, { useEffect, useState } from 'react';
 import { v4 as uniqueId } from 'uuid';
 import useFetchData from '../../hooks/useFetchData';
@@ -26,7 +24,10 @@ function UsersList({ add }) {
   const user = getSessionUser();
   const [fetchAgain, setFetchAgain] = useState(false);
   const [query, setQuery] = useState({
-    search: '', sort: 'asce', page: '1', rows: '10'
+    search: '',
+    sort: 'asce',
+    page: '1',
+    rows: '10',
   });
 
   // fetch user-list API data
@@ -61,7 +62,7 @@ function UsersList({ add }) {
               reject();
             });
         }).catch(() => notificationWithIcon('error', 'ERROR', 'Oops errors!'));
-      }
+      },
     });
   };
 
@@ -73,18 +74,11 @@ function UsersList({ add }) {
       {/* user list ― content section */}
       <div className='w-full flex flex-row flex-wrap items-center justify-center gap-2'>
         {error ? (
-          <Result
-            title='Failed to fetch'
-            subTitle={error}
-            status='error'
-          />
+          <Result title='Failed to fetch' subTitle={error} status='error' />
         ) : (
           <Skeleton loading={loading} paragraph={{ rows: 10 }} active>
             {response?.data?.rows?.length === 0 ? (
-              <Empty
-                className='mt-10'
-                description={(<span>Sorry! Any data was not found.</span>)}
-              />
+              <Empty className='mt-10' description={<span>Sorry! Any data was not found.</span>} />
             ) : (
               <div className='table-layout'>
                 <div className='table-layout-container'>
@@ -129,57 +123,32 @@ function UsersList({ add }) {
                           <td className='data-table-body-tr-td text-center'>
                             <Avatar src={data?.avatar} crossOrigin='anonymous' />
                           </td>
-                          <td className='data-table-body-tr-td'>
-                            {data?.fullName}
-                          </td>
-                          <td className='data-table-body-tr-td'>
-                            {data?.userName}
-                          </td>
-                          <td className='data-table-body-tr-td !lowercase'>
-                            {data?.email}
-                          </td>
-                          <td className='data-table-body-tr-td'>
-                            {data?.phone}
-                          </td>
+                          <td className='data-table-body-tr-td'>{data?.fullName}</td>
+                          <td className='data-table-body-tr-td'>{data?.userName}</td>
+                          <td className='data-table-body-tr-td !lowercase'>{data?.email}</td>
+                          <td className='data-table-body-tr-td'>{data?.phone}</td>
                           <td className='data-table-body-tr-td text-center'>
-                            <Tag
-                              className='w-[60px] text-center uppercase'
-                              color={data?.role === 'admin' ? 'magenta' : 'purple'}
-                            >
+                            <Tag className='w-[60px] text-center uppercase' color={data?.role === 'admin' ? 'magenta' : 'purple'}>
                               {data?.role}
                             </Tag>
                           </td>
                           <td className='data-table-body-tr-td text-center'>
-                            <Tag
-                              className='w-[70px] text-center uppercase'
-                              color={userStatusAsResponse(data?.status).color}
-                            >
+                            <Tag className='w-[70px] text-center uppercase' color={userStatusAsResponse(data?.status).color}>
                               {userStatusAsResponse(data?.status).level}
                             </Tag>
                           </td>
                           <td className='data-table-body-tr-td text-center'>
-                            <Tag
-                              className='w-[50px] text-center uppercase'
-                              color={data?.verified ? 'success' : 'error'}
-                            >
+                            <Tag className='w-[50px] text-center uppercase' color={data?.verified ? 'success' : 'error'}>
                               {data?.verified ? 'Yes' : 'No'}
                             </Tag>
                           </td>
                           <td className='data-table-body-tr-td !px-0 text-center'>
-                            <Button
-                              className='inline-flex items-center !px-2'
-                              onClick={() => add(data?.id)}
-                              type='link'
-                            >
+                            <Button className='inline-flex items-center !px-2' onClick={() => add(data?.id)} type='link'>
                               View
                             </Button>
 
                             {user?.id !== data?.id && (
-                              <Button
-                                className='inline-flex items-center !px-2'
-                                onClick={() => handleDeleteUser(data?.id)}
-                                type='link'
-                              >
+                              <Button className='inline-flex items-center !px-2' onClick={() => handleDeleteUser(data?.id)} type='link'>
                                 Delete
                               </Button>
                             )}
@@ -196,14 +165,7 @@ function UsersList({ add }) {
       </div>
 
       {/* user list ― pagination */}
-      {response?.data?.total_page > 1 && (
-        <Pagination
-          className='my-5'
-          onChange={(e) => setQuery((prevState) => ({ ...prevState, page: e }))}
-          total={response?.data?.total_page * 10}
-          current={response?.data?.current_page}
-        />
-      )}
+      {response?.data?.total_page > 1 && <Pagination className='my-5' onChange={(e) => setQuery((prevState) => ({ ...prevState, page: e }))} total={response?.data?.total_page * 10} current={response?.data?.current_page} />}
     </div>
   );
 }

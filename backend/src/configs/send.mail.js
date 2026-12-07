@@ -1,14 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-const sgMail = require('@sendgrid/mail');
-const { successResponse, errorResponse } = require('./app.response');
+const sgMail = require("@sendgrid/mail");
+const { successResponse, errorResponse } = require("./app.response");
 
 const sendEmail = async (res, user, url, subjects, message, title) => {
   sgMail.setApiKey(process.env.SEND_GRID_API_KEY);
@@ -21,29 +21,32 @@ const sendEmail = async (res, user, url, subjects, message, title) => {
     html: `<div>
       <h4>${title}</h4>
       <a href="${url}" target="_blank"> >>> Click Here</a>
-    </div>`
+    </div>`,
   };
 
-  await sgMail.send(msg).then(() => {
-    res.status(200).json(successResponse(
-      0,
-      'SUCCESS',
-      `Email sent to ${user.email} successful`
-    ));
-  }).catch(async (error) => {
-    // eslint-disable-next-line no-param-reassign
-    user.resetPasswordToken = undefined;
-    // eslint-disable-next-line no-param-reassign
-    user.resetPasswordExpire = undefined;
+  await sgMail
+    .send(msg)
+    .then(() => {
+      res
+        .status(200)
+        .json(
+          successResponse(
+            0,
+            "SUCCESS",
+            `Email sent to ${user.email} successful`,
+          ),
+        );
+    })
+    .catch(async (error) => {
+      // eslint-disable-next-line no-param-reassign
+      user.resetPasswordToken = undefined;
+      // eslint-disable-next-line no-param-reassign
+      user.resetPasswordExpire = undefined;
 
-    await user.save({ validateBeforeSave: false });
+      await user.save({ validateBeforeSave: false });
 
-    res.status(500).json(errorResponse(
-      2,
-      'SERVER SIDE ERROR',
-      error
-    ));
-  });
+      res.status(500).json(errorResponse(2, "SERVER SIDE ERROR", error));
+    });
 };
 
 module.exports = sendEmail;

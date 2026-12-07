@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -20,32 +20,17 @@ function Dashboard() {
 
   return (
     <div>
-      <h2 className='text-[20px] text-center font-text-font font-medium py-4'>
-        Welcome to Beach Resort — Dashboard
-      </h2>
+      <h2 className='text-[20px] text-center font-text-font font-medium py-4'>Welcome to Beach Resort — Dashboard</h2>
 
       {error ? (
-        <Result
-          title='Failed to fetch'
-          subTitle={error}
-          status='error'
-        />
+        <Result title='Failed to fetch' subTitle={error} status='error' />
       ) : (
         <div className='flex flex-row flex-wrap items-center justify-between gap-2'>
-          <UsersCard
-            loading={loading}
-            data={response?.data?.users_info}
-          />
+          <UsersCard loading={loading} data={response?.data?.users_info} />
 
-          <RoomCard
-            loading={loading}
-            data={response?.data?.rooms_info}
-          />
+          <RoomCard loading={loading} data={response?.data?.rooms_info} />
 
-          <BookingCard
-            loading={loading}
-            data={response?.data?.booking_info}
-          />
+          <BookingCard loading={loading} data={response?.data?.booking_info} />
         </div>
       )}
     </div>

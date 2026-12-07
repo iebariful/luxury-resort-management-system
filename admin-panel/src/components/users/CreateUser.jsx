@@ -1,18 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-import {
-  EnvironmentOutlined, LockOutlined, MailOutlined, PhoneOutlined, UserOutlined
-} from '@ant-design/icons';
-import {
-  Button, DatePicker, Form, Input, Select
-} from 'antd';
+import { EnvironmentOutlined, LockOutlined, MailOutlined, PhoneOutlined, UserOutlined } from '@ant-design/icons';
+import { Button, DatePicker, Form, Input, Select } from 'antd';
 import dayjs from 'dayjs';
 import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -37,7 +33,7 @@ function CreateUser() {
       gender: values.gender,
       dob: dayjs(values.dob).format('YYYY-MM-DD'),
       address: values.address,
-      password: values.password
+      password: values.password,
     };
 
     ApiService.post('/api/v1/auth/registration', data)
@@ -58,48 +54,34 @@ function CreateUser() {
   };
 
   return (
-    <Form
-      form={form}
-      className='login-form'
-      name='create-new-user'
-      onFinish={onFinish}
-      layout='vertical'
-    >
+    <Form form={form} className='login-form' name='create-new-user' onFinish={onFinish} layout='vertical'>
       <div className='two-grid-column'>
         <Form.Item
           className='w-full md:w-1/2'
           label='Username'
           name='userName'
-          rules={[{
-            required: true,
-            message: 'Please input your Username!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Username!',
+            },
+          ]}
         >
-          <Input
-            prefix={<UserOutlined className='site-form-item-icon' />}
-            placeholder='Username'
-            size='large'
-            type='text'
-            allowClear
-          />
+          <Input prefix={<UserOutlined className='site-form-item-icon' />} placeholder='Username' size='large' type='text' allowClear />
         </Form.Item>
 
         <Form.Item
           className='w-full md:w-1/2'
           label='Full Name'
           name='fullName'
-          rules={[{
-            required: true,
-            message: 'Please input your Full Name!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Full Name!',
+            },
+          ]}
         >
-          <Input
-            prefix={<UserOutlined className='site-form-item-icon' />}
-            placeholder='Full Name'
-            size='large'
-            type='text'
-            allowClear
-          />
+          <Input prefix={<UserOutlined className='site-form-item-icon' />} placeholder='Full Name' size='large' type='text' allowClear />
         </Form.Item>
       </div>
 
@@ -108,37 +90,29 @@ function CreateUser() {
           className='w-full md:w-1/2'
           label='Email'
           name='email'
-          rules={[{
-            type: 'email',
-            required: true,
-            message: 'Please input your Email!'
-          }]}
+          rules={[
+            {
+              type: 'email',
+              required: true,
+              message: 'Please input your Email!',
+            },
+          ]}
         >
-          <Input
-            prefix={<MailOutlined className='site-form-item-icon' />}
-            placeholder='Email'
-            size='large'
-            type='email'
-            allowClear
-          />
+          <Input prefix={<MailOutlined className='site-form-item-icon' />} placeholder='Email' size='large' type='email' allowClear />
         </Form.Item>
 
         <Form.Item
           className='w-full md:w-1/2'
           label='Phone'
           name='phone'
-          rules={[{
-            required: true,
-            message: 'Please input your Phone!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Phone!',
+            },
+          ]}
         >
-          <Input
-            prefix={<PhoneOutlined className='site-form-item-icon' />}
-            placeholder='Phone'
-            size='large'
-            type='text'
-            allowClear
-          />
+          <Input prefix={<PhoneOutlined className='site-form-item-icon' />} placeholder='Phone' size='large' type='text' allowClear />
         </Form.Item>
       </div>
 
@@ -147,17 +121,19 @@ function CreateUser() {
           className='w-full md:w-1/2'
           label='Role'
           name='role'
-          rules={[{
-            required: true,
-            message: 'Please input your Role!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Role!',
+            },
+          ]}
         >
           <Select
             placeholder='-- select user role --'
             optionFilterProp='children'
             options={[
               { value: 'user', label: 'User' },
-              { value: 'admin', label: 'Admin' }
+              { value: 'admin', label: 'Admin' },
             ]}
             size='large'
             allowClear
@@ -168,17 +144,19 @@ function CreateUser() {
           className='w-full md:w-1/2'
           label='Gender'
           name='gender'
-          rules={[{
-            required: true,
-            message: 'Please input your Gender!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Gender!',
+            },
+          ]}
         >
           <Select
             placeholder='-- select user gender --'
             optionFilterProp='children'
             options={[
               { value: 'male', label: 'Male' },
-              { value: 'female', label: 'Female' }
+              { value: 'female', label: 'Female' },
             ]}
             size='large'
             allowClear
@@ -191,35 +169,28 @@ function CreateUser() {
           className='w-full md:w-1/2'
           label='Date Of Birth'
           name='dob'
-          rules={[{
-            required: true,
-            message: 'Please input your Date Of Birth!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Date Of Birth!',
+            },
+          ]}
         >
-          <DatePicker
-            className='w-full'
-            placeholder='Pick your Date Of Birth'
-            size='large'
-            allowClear
-          />
+          <DatePicker className='w-full' placeholder='Pick your Date Of Birth' size='large' allowClear />
         </Form.Item>
 
         <Form.Item
           className='w-full md:w-1/2'
           label='Address'
           name='address'
-          rules={[{
-            required: true,
-            message: 'Please input your Address!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Address!',
+            },
+          ]}
         >
-          <Input
-            prefix={<EnvironmentOutlined className='site-form-item-icon' />}
-            placeholder='Address'
-            size='large'
-            type='text'
-            allowClear
-          />
+          <Input prefix={<EnvironmentOutlined className='site-form-item-icon' />} placeholder='Address' size='large' type='text' allowClear />
         </Form.Item>
       </div>
 
@@ -228,30 +199,19 @@ function CreateUser() {
           className='w-full md:w-[49.5%]'
           label='Password'
           name='password'
-          rules={[{
-            required: true,
-            message: 'Please input your Password!'
-          }]}
+          rules={[
+            {
+              required: true,
+              message: 'Please input your Password!',
+            },
+          ]}
         >
-          <Input.Password
-            prefix={<LockOutlined className='site-form-item-icon' />}
-            placeholder='Password'
-            size='large'
-            type='text'
-            allowClear
-          />
+          <Input.Password prefix={<LockOutlined className='site-form-item-icon' />} placeholder='Password' size='large' type='text' allowClear />
         </Form.Item>
       </div>
 
       <Form.Item>
-        <Button
-          className='login-form-button mt-4'
-          htmlType='submit'
-          type='primary'
-          size='large'
-          loading={loading}
-          disabled={loading}
-        >
+        <Button className='login-form-button mt-4' htmlType='submit' type='primary' size='large' loading={loading} disabled={loading}>
           Register User
         </Button>
       </Form.Item>

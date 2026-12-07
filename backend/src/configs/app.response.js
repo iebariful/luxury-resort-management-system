@@ -1,13 +1,13 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
-const currentDateTime = require('../lib/current.date.time');
+const currentDateTime = require("../lib/current.date.time");
 
 /**
  * function to all API same formatted success response provider
@@ -23,8 +23,10 @@ exports.successResponse = (resultCode, title, message, data, maintenance) => ({
   time: currentDateTime(),
   maintenance_info: maintenance || null,
   result: {
-    title, message, data
-  }
+    title,
+    message,
+    data,
+  },
 });
 
 /**
@@ -40,6 +42,7 @@ exports.errorResponse = (resultCode, title, error, maintenance) => ({
   time: currentDateTime(),
   maintenance_info: maintenance || null,
   result: {
-    title, error
-  }
+    title,
+    error,
+  },
 });

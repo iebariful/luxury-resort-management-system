@@ -1,16 +1,14 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
 
 import { PlusOutlined } from '@ant-design/icons';
-import {
-  Button, Checkbox, Form, Input, InputNumber, Modal, Result, Select, Upload
-} from 'antd';
+import { Button, Checkbox, Form, Input, InputNumber, Modal, Result, Select, Upload } from 'antd';
 import TextArea from 'antd/es/input/TextArea';
 import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
@@ -28,9 +26,7 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
   const [form] = Form.useForm();
 
   // fetch room-details API data
-  const [fetchLoading, fetchError, fetchResponse] = useFetchData(
-    `/api/v1/get-room-by-id-or-slug-name/${roomEditModal.roomId}`
-  );
+  const [fetchLoading, fetchError, fetchResponse] = useFetchData(`/api/v1/get-room-by-id-or-slug-name/${roomEditModal.roomId}`);
 
   // set form data from API data
   useEffect(() => {
@@ -47,13 +43,15 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
         featured_room: fetchResponse?.data?.featured_room || false,
         room_description: fetchResponse?.data?.room_description || undefined,
         extra_facilities: fetchResponse?.data?.extra_facilities || undefined,
-        room_images: fetchResponse?.data?.room_images || undefined
+        room_images: fetchResponse?.data?.room_images || undefined,
       });
     }
   }, [fetchResponse, form]);
 
   const normFile = (e) => {
-    if (Array.isArray(e)) { return e; }
+    if (Array.isArray(e)) {
+      return e;
+    }
     return e?.fileList;
   };
 
@@ -82,7 +80,7 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
 
     setLoading(true);
     ApiService.put(`/api/v1/edit-room/${roomEditModal.roomId}`, formdata, {
-      headers: { 'Content-Type': 'multipart/form-data' }
+      headers: { 'Content-Type': 'multipart/form-data' },
     })
       .then((response) => {
         setLoading(false);
@@ -102,66 +100,40 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
   };
 
   return (
-    <Modal
-      title='Edit Room Information'
-      open={roomEditModal.open}
-      onOk={() => setRoomEditModal(
-        (prevState) => ({ ...prevState, open: false })
-      )}
-      onCancel={() => setRoomEditModal(
-        (prevState) => ({ ...prevState, open: false })
-      )}
-      footer={[]}
-      width={1200}
-      centered
-    >
-      {fetchLoading ? (<PageLoader />) : fetchError ? (
-        <Result
-          title='Failed to fetch'
-          subTitle={fetchError}
-          status='error'
-        />
+    <Modal title='Edit Room Information' open={roomEditModal.open} onOk={() => setRoomEditModal((prevState) => ({ ...prevState, open: false }))} onCancel={() => setRoomEditModal((prevState) => ({ ...prevState, open: false }))} footer={[]} width={1200} centered>
+      {fetchLoading ? (
+        <PageLoader />
+      ) : fetchError ? (
+        <Result title='Failed to fetch' subTitle={fetchError} status='error' />
       ) : (
-        <Form
-          form={form}
-          className='login-form'
-          name='room-edit-form'
-          onFinish={onFinish}
-          layout='vertical'
-        >
+        <Form form={form} className='login-form' name='room-edit-form' onFinish={onFinish} layout='vertical'>
           <div className='two-grid-column'>
             <Form.Item
               className='w-full md:w-1/2'
               label='Room Name'
               name='room_name'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Name!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Name!',
+                },
+              ]}
             >
-              <Input
-                placeholder='Room Name'
-                size='large'
-                type='text'
-                allowClear
-              />
+              <Input placeholder='Room Name' size='large' type='text' allowClear />
             </Form.Item>
 
             <Form.Item
               className='w-full md:w-1/2'
               label='Room Slug'
               name='room_slug'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Slug!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Slug!',
+                },
+              ]}
             >
-              <Input
-                placeholder='Room Slug'
-                size='large'
-                type='text'
-                allowClear
-              />
+              <Input placeholder='Room Slug' size='large' type='text' allowClear />
             </Form.Item>
           </div>
 
@@ -170,10 +142,12 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
               className='w-full md:w-1/2'
               label='Room Type'
               name='room_type'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Type!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Type!',
+                },
+              ]}
             >
               <Select
                 placeholder='-- select room type --'
@@ -181,7 +155,7 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
                 options={[
                   { value: 'single', label: 'Single' },
                   { value: 'couple', label: 'Couple' },
-                  { value: 'presidential', label: 'Presidential' }
+                  { value: 'presidential', label: 'Presidential' },
                 ]}
                 size='large'
                 allowClear
@@ -192,19 +166,14 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
               className='w-full md:w-1/2'
               label='Room Price'
               name='room_price'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Price!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Price!',
+                },
+              ]}
             >
-              <InputNumber
-                className='w-full'
-                placeholder='Room Price'
-                type='number'
-                size='large'
-                min={1}
-                max={100000}
-              />
+              <InputNumber className='w-full' placeholder='Room Price' type='number' size='large' min={1} max={100000} />
             </Form.Item>
           </div>
 
@@ -213,71 +182,55 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
               className='w-full md:w-1/2'
               label='Room Size'
               name='room_size'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Size!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Size!',
+                },
+              ]}
             >
-              <InputNumber
-                className='w-full'
-                placeholder='Room Size'
-                type='number'
-                size='large'
-                min={1}
-                max={1000}
-              />
+              <InputNumber className='w-full' placeholder='Room Size' type='number' size='large' min={1} max={1000} />
             </Form.Item>
 
             <Form.Item
               className='w-full md:w-1/2'
               label='Room Capacity'
               name='room_capacity'
-              rules={[{
-                required: true,
-                message: 'Please input your Room Capacity!'
-              }]}
+              rules={[
+                {
+                  required: true,
+                  message: 'Please input your Room Capacity!',
+                },
+              ]}
             >
-              <InputNumber
-                className='w-full'
-                placeholder='Room Capacity'
-                type='number'
-                size='large'
-                min={1}
-                max={10}
-              />
+              <InputNumber className='w-full' placeholder='Room Capacity' type='number' size='large' min={1} max={10} />
             </Form.Item>
           </div>
 
           <Form.Item
             label='Room Description'
             name='room_description'
-            rules={[{
-              required: true,
-              message: 'Please input your Room Description!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Room Description!',
+              },
+            ]}
           >
-            <TextArea
-              placeholder='Type here Room Description'
-              rows={4}
-            />
+            <TextArea placeholder='Type here Room Description' rows={4} />
           </Form.Item>
 
           <Form.Item
             label='Extra Facilities'
             name='extra_facilities'
-            rules={[{
-              required: true,
-              message: 'Please input your Extra Facilities!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Extra Facilities!',
+              },
+            ]}
           >
-            <Select
-              placeholder='-- select room extra facilities --'
-              optionFilterProp='children'
-              options={EF}
-              mode='multiple'
-              size='large'
-              allowClear
-            />
+            <Select placeholder='-- select room extra facilities --' optionFilterProp='children' options={EF} mode='multiple' size='large' allowClear />
           </Form.Item>
 
           <Form.Item
@@ -285,26 +238,18 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
             label='Room Images'
             valuePropName='fileList'
             getValueFromEvent={normFile}
-            rules={[{
-              required: true,
-              message: 'Please input your Room Images!'
-            }]}
+            rules={[
+              {
+                required: true,
+                message: 'Please input your Room Images!',
+              },
+            ]}
           >
-            <Upload
-              listType='picture-card'
-              onChange={({ fileList: newFileList }) => setFileList(newFileList)}
-              accept='.jpg,.jpeg,.png,.pdf'
-              beforeUpload={() => false}
-              fileList={fileList}
-              name='room_images'
-              maxCount={5}
-            >
+            <Upload listType='picture-card' onChange={({ fileList: newFileList }) => setFileList(newFileList)} accept='.jpg,.jpeg,.png,.pdf' beforeUpload={() => false} fileList={fileList} name='room_images' maxCount={5}>
               {fileList.length >= 5 ? null : (
                 <div>
                   <PlusOutlined />
-                  <div style={{ marginTop: 8 }}>
-                    Upload
-                  </div>
+                  <div style={{ marginTop: 8 }}>Upload</div>
                 </div>
               )}
             </Upload>
@@ -323,14 +268,7 @@ function RoomEdit({ roomEditModal, setRoomEditModal }) {
           </div>
 
           <Form.Item>
-            <Button
-              className='login-form-button mt-4'
-              htmlType='submit'
-              type='primary'
-              size='large'
-              loading={loading}
-              disabled={loading}
-            >
+            <Button className='login-form-button mt-4' htmlType='submit' type='primary' size='large' loading={loading} disabled={loading}>
               Update Room Info
             </Button>
           </Form.Item>

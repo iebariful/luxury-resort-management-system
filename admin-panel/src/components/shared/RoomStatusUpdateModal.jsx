@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -16,7 +16,7 @@ function RoomStatusUpdateModal({ statusUpdateModal, setStatusUpdateModal, setFet
   const [roomStatus, setRoomStatus] = useState([
     { value: 'approved', label: 'Approved', disabled: false },
     { value: 'rejected', label: 'Rejected', disabled: false },
-    { value: 'in-reviews', label: 'In Reviews', disabled: true }
+    { value: 'in-reviews', label: 'In Reviews', disabled: true },
   ]);
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState(null);
@@ -26,7 +26,7 @@ function RoomStatusUpdateModal({ statusUpdateModal, setStatusUpdateModal, setFet
       setRoomStatus([
         { value: 'approved', label: 'Approved', disabled: true },
         { value: 'rejected', label: 'Rejected', disabled: true },
-        { value: 'in-reviews', label: 'In Reviews', disabled: false }
+        { value: 'in-reviews', label: 'In Reviews', disabled: false },
       ]);
     }
   }, [statusUpdateModal]);
@@ -37,10 +37,7 @@ function RoomStatusUpdateModal({ statusUpdateModal, setStatusUpdateModal, setFet
       notificationWithIcon('error', 'ERROR', 'Please select an status first to update room status');
     } else {
       setLoading(true);
-      ApiService.put(
-        `/api/v1/updated-booking-order/${statusUpdateModal?.roomId}`,
-        { booking_status: status }
-      )
+      ApiService.put(`/api/v1/updated-booking-order/${statusUpdateModal?.roomId}`, { booking_status: status })
         .then((res) => {
           setLoading(false);
           if (res?.result_code === 0) {
@@ -62,42 +59,18 @@ function RoomStatusUpdateModal({ statusUpdateModal, setStatusUpdateModal, setFet
     <Modal
       title='Update Room Status:'
       open={statusUpdateModal?.open}
-      onOk={() => setStatusUpdateModal(
-        (prevState) => ({ ...prevState, open: false, status: null })
-      )}
-      onCancel={() => setStatusUpdateModal(
-        (prevState) => ({ ...prevState, open: false, status: null })
-      )}
+      onOk={() => setStatusUpdateModal((prevState) => ({ ...prevState, open: false, status: null }))}
+      onCancel={() => setStatusUpdateModal((prevState) => ({ ...prevState, open: false, status: null }))}
       footer={[
-        <Button
-          onClick={() => setStatusUpdateModal(
-            (prevState) => ({ ...prevState, open: false, status: null })
-          )}
-          key='back'
-        >
+        <Button onClick={() => setStatusUpdateModal((prevState) => ({ ...prevState, open: false, status: null }))} key='back'>
           Cancel
         </Button>,
-        <Button
-          onClick={handleUpdateStatus}
-          type='primary'
-          key='submit'
-          disabled={loading}
-          loading={loading}
-        >
+        <Button onClick={handleUpdateStatus} type='primary' key='submit' disabled={loading} loading={loading}>
           Ok
-        </Button>
+        </Button>,
       ]}
     >
-      <Select
-        className='w-full my-5'
-        placeholder='-- select room status --'
-        optionFilterProp='children'
-        options={roomStatus}
-        size='large'
-        allowClear
-        value={status}
-        onChange={(value) => setStatus(value)}
-      />
+      <Select className='w-full my-5' placeholder='-- select room status --' optionFilterProp='children' options={roomStatus} size='large' allowClear value={status} onChange={(value) => setStatus(value)} />
     </Modal>
   );
 }

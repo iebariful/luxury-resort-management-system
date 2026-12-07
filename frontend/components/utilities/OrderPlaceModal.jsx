@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -47,12 +47,12 @@ function OrderPlaceModal({ bookingModal, setBookingModal }) {
         onOk() {
           return new Promise((resolve, reject) => {
             ApiService.post(`/api/v1/placed-booking-order/${bookingModal?.roomId}`, {
-              booking_dates: selectedDates
+              booking_dates: selectedDates,
             })
               .then((res) => {
                 resolve();
                 if (res?.result_code === 0) {
-                  notificationWithIcon('success', 'SUCCESS', (res?.result?.message || 'Your room booking order placed successful'));
+                  notificationWithIcon('success', 'SUCCESS', res?.result?.message || 'Your room booking order placed successful');
                   setBookingModal((prevState) => ({ ...prevState, open: false, roomId: null }));
                   router.push('/profile?tab=booking-history');
                   setSelectedDates([]);
@@ -61,11 +61,11 @@ function OrderPlaceModal({ bookingModal, setBookingModal }) {
                 }
               })
               .catch((err) => {
-                notificationWithIcon('error', 'ERROR', (err?.response?.data?.result?.error?.message || err?.message || 'Sorry! Something went wrong. App server error'));
+                notificationWithIcon('error', 'ERROR', err?.response?.data?.result?.error?.message || err?.message || 'Sorry! Something went wrong. App server error');
                 reject();
               });
           }).catch((err) => message.error(err?.message || 'Oops errors!'));
-        }
+        },
       });
     }
   };
@@ -74,58 +74,28 @@ function OrderPlaceModal({ bookingModal, setBookingModal }) {
     <Modal
       title='Select data which dates are you Booked Room:'
       open={bookingModal.open}
-      onOk={() => setBookingModal((prevState) => (
-        { ...prevState, open: false, roomId: null }
-      ))}
-      onCancel={() => setBookingModal((prevState) => (
-        { ...prevState, open: false, roomId: null }
-      ))}
+      onOk={() => setBookingModal((prevState) => ({ ...prevState, open: false, roomId: null }))}
+      onCancel={() => setBookingModal((prevState) => ({ ...prevState, open: false, roomId: null }))}
       closable={false}
       centered
       footer={[
         <div key='custom-footer'>
           {/* button closed/hide modal */}
-          <Button
-            onClick={() => setBookingModal((prevState) => (
-              { ...prevState, open: false, roomId: null }
-            ))}
-            type='default'
-            size='middle'
-          >
+          <Button onClick={() => setBookingModal((prevState) => ({ ...prevState, open: false, roomId: null }))} type='default' size='middle'>
             Cancel
           </Button>
 
           {/* button to handle placed order */}
-          <Button
-            onClick={handlePlacedOrder}
-            type='primary'
-            size='middle'
-          >
+          <Button onClick={handlePlacedOrder} type='primary' size='middle'>
             Placed Order
           </Button>
-        </div>
+        </div>,
       ]}
     >
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <Calendar
           style={{ width: '100%' }}
-          plugins={[
-            <DatePickerHeader
-              key='date-picker-header'
-              position='top'
-              size='medium'
-            />,
-            <DatePanel
-              style={{ width: '100%' }}
-              key='date-panel'
-              position='right'
-              sort='date'
-            />,
-            <Toolbar
-              key='toolbar'
-              position='bottom'
-            />
-          ]}
+          plugins={[<DatePickerHeader key='date-picker-header' position='top' size='medium' />, <DatePanel style={{ width: '100%' }} key='date-panel' position='right' sort='date' />, <Toolbar key='toolbar' position='bottom' />]}
           minDate={new Date(new Date()).setDate(new Date().getDate() + 1)}
           maxDate={new Date(new Date()).setDate(new Date().getDate() + 30)}
           onChange={handleDateChange}
@@ -140,11 +110,11 @@ function OrderPlaceModal({ bookingModal, setBookingModal }) {
 }
 
 OrderPlaceModal.defaultProps = {
-  bookingModal: { open: false, roomId: null }
+  bookingModal: { open: false, roomId: null },
 };
 
 OrderPlaceModal.propTypes = {
-  bookingModal: PropTypes.object
+  bookingModal: PropTypes.object,
 };
 
 export default OrderPlaceModal;

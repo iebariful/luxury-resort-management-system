@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -14,20 +14,20 @@ import thunk from 'redux-thunk';
 import appSlices from './slice/appSlice';
 
 const rootReducer = combineReducers({
-  app: appSlices
+  app: appSlices,
 });
 
 const persistConfig = {
   key: 'root',
   storage,
-  whitelist: [] // only that's reducer will be persisted
+  whitelist: [], // only that's reducer will be persisted
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export const store = configureStore({
   reducer: persistedReducer,
-  middleware: [thunk]
+  middleware: [thunk],
 });
 
 export const persistor = persistStore(store);

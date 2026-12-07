@@ -1,8 +1,8 @@
 /**
  * @name Hotel Room Booking System
- * @author Md. Samiur Rahman (Mukul)
- * @description Hotel Room Booking and Management System Software ~ Developed By Md. Samiur Rahman (Mukul)
- * @copyright ©2023 ― Md. Samiur Rahman (Mukul). All rights reserved.
+ * @author Md. Ariful Islam
+ * @description Hotel Room Booking and Management System Software ~ Developed By Md. Ariful Islam
+ * @copyright ©2026 ― Md. Ariful Islam. All rights reserved.
  * @version v0.0.1
  *
  */
@@ -21,11 +21,11 @@ class MyQueryHelper {
   search(key) {
     const keyword = this.queryStr.keyword
       ? {
-        [key]: {
-          $regex: this.queryStr.keyword,
-          $options: 'i'
+          [key]: {
+            $regex: this.queryStr.keyword,
+            $options: "i",
+          },
         }
-      }
       : {};
 
     this.query = this.query.find({ ...keyword });
@@ -37,7 +37,7 @@ class MyQueryHelper {
    * @returns after sorting finding out data
    */
   sort() {
-    const sortOrder = this.queryStr.sort === 'desc' ? -1 : 1;
+    const sortOrder = this.queryStr.sort === "desc" ? -1 : 1;
     this.query = this.query.sort({ createdAt: sortOrder });
     return this;
   }
@@ -48,7 +48,9 @@ class MyQueryHelper {
    */
   paginate() {
     const page = this.queryStr.page ? parseInt(this.queryStr.page, 10) : 1;
-    const limit = this.queryStr.limit ? parseInt(this.queryStr.limit, 10) : 1000;
+    const limit = this.queryStr.limit
+      ? parseInt(this.queryStr.limit, 10)
+      : 1000;
     const skip = (page - 1) * limit;
     this.query = this.query.skip(skip).limit(limit);
     return this;
